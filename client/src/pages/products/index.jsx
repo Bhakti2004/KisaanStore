@@ -22,8 +22,12 @@ function Product() {
 
   const userLocation = useSelector((state) => state.userLocationReducer);
 
-  const [selectedLatitute, setSelectedLatitute] = useState(userLocation[1] || 20.59);
-  const [selectedLongitude, setSelectedLongitude] = useState(userLocation[0] || 78.96);
+  const [selectedLatitute, setSelectedLatitute] = useState(
+    userLocation?.[1] ?? 20.59
+  );
+  const [selectedLongitude, setSelectedLongitude] = useState(
+    userLocation?.[0] ?? 78.96
+  );
 
   const [showMap, setShowMap] = useState(false);
 
@@ -47,6 +51,13 @@ function Product() {
     }
     getLocInfo();
   }, []);
+
+  // Keep the local map coordinates in sync with Redux `userLocation`.
+  // This ensures "Select Location" works even if browser geolocation fails.
+  useEffect(() => {
+    setSelectedLatitute(userLocation?.[1] ?? 20.59);
+    setSelectedLongitude(userLocation?.[0] ?? 78.96);
+  }, [userLocation]);
 
 
 
