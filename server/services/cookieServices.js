@@ -6,8 +6,8 @@ const setCookie = (res, name, value) => {
   res.cookie(name, value, {
     maxAge: oneDayMilliseconds, // oneDayMilliseconds from now
     httpOnly: false,
-    sameSite: "none",
-    secure: true,
+    sameSite: "lax", // Changed from "none" for HTTP
+    secure: false, // Changed from true for HTTP development
   });
 };
 

@@ -6,7 +6,7 @@ const addOrder = async (req, res) => {
   try {
     const orders = req.body;
     const userId = req.userId;
-    
+
     // Check orders variable is an array
     if (!Array.isArray(orders)) {
       return res.status(400).send({ message: "Invalid orders data" });
@@ -41,10 +41,17 @@ const showOrdersBySeller = async (req, res) => {
 
     console.log(data);
 
-    data = data.filter(order => order.productId).filter(order => order.orderLocation.coordinates[0] && order.orderLocation.coordinates[1]).map((order) => {
+    data = data
+      .filter((order) => order.productId)
+      .filter(
+        (order) =>
+          order.orderLocation.coordinates[0] &&
+          order.orderLocation.coordinates[1]
+      )
+      .map((order) => {
         const totalPrice = order.orderQty * order.productId?.pricePerUnit;
         return { ...order, totalAmount: totalPrice };
-    });
+      });
 
     res.status(200).send(data);
   } catch (error) {

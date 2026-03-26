@@ -33,8 +33,8 @@ function LoginAndSignup() {
     if (isSignInForm) {
       setFormData((prevData) => ({
         ...prevData,
-        email: "jaloh53056@jahsec.com",
-        password: "12345678",
+        email: "",
+        password: "",
       }));
     } else {
       setFormData((prevData) => ({ ...prevData, email: "", password: "" }));
@@ -61,7 +61,6 @@ function LoginAndSignup() {
                 {/* Common for both seller and user */}
                 <InputTag
                   label={"Name"}
-                  placeholder={"John"}
                   type={"text"}
                   outlineColor={
                     type === "seller" ? "outline-green-700" : "outline-blue-600"
@@ -72,7 +71,6 @@ function LoginAndSignup() {
                 />
                 <InputTag
                   label={"Contact No."}
-                  placeholder={"9876543210"}
                   type={"text"}
                   outlineColor={
                     type === "seller" ? "outline-green-700" : "outline-blue-600"
@@ -86,7 +84,6 @@ function LoginAndSignup() {
                 {type === "seller" && (
                   <InputTag
                     label={"Brand Name"}
-                    placeholder={"JohnVeggies"}
                     type={"text"}
                     outlineColor={
                       type === "seller"
@@ -104,7 +101,6 @@ function LoginAndSignup() {
             {/* For Sign In */}
             <InputTag
               label={"Email"}
-              placeholder={"john@doe.com"}
               type={"email"}
               outlineColor={
                 type === "seller" ? "outline-green-700" : "outline-blue-600"
@@ -115,7 +111,6 @@ function LoginAndSignup() {
             />
             <InputTag
               label={"Password"}
-              placeholder={"••••••••"}
               type={"password"}
               outlineColor={
                 type === "seller" ? "outline-green-700" : "outline-blue-600"
@@ -139,20 +134,12 @@ function LoginAndSignup() {
 
             {isSignInForm ? (
               <div className="text-xs font-medium text-rose-600">
-                *In case you don't want to create an account, you can use the
-                following credentials to login: <br />
-                Email: jaloh53056@jahsec.com <br />
-                Password: 12345678
+                
               </div>
             ) : (
               <div className="text-xs font-medium text-rose-600">
-                *It is recommended to use temporary mail for creating account.{" "}
-                <Link
-                  className="underline"
-                  to={"https://temp-mail.org/en/10minutemail"}
-                >
-                  Click here to go to 10 minutes mail
-                </Link>
+                
+               
               </div>
             )}
           </form>

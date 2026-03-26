@@ -35,19 +35,19 @@ function SellerProductOperation() {
   const [formData, setFormData] = useState({
     image: operation === "edit" ? productEditData.image : null,
     brand: cookies.brandName,
-    category: operation === "edit" ? productEditData.category : null,
-    name: operation === "edit" ? productEditData.name : null,
-    description: operation === "edit" ? productEditData.description : null,
-    pricePerUnit: operation === "edit" ? productEditData.pricePerUnit : null,
-    measuringUnit: operation === "edit" ? productEditData.measuringUnit : null,
+    category: operation === "edit" ? productEditData.category : "",
+    name: operation === "edit" ? productEditData.name : "",
+    description: operation === "edit" ? productEditData.description : "",
+    pricePerUnit: operation === "edit" ? productEditData.pricePerUnit : "",
+    measuringUnit: operation === "edit" ? productEditData.measuringUnit : "",
     minimumOrderQuantity:
-      operation === "edit" ? productEditData.minimumOrderQuantity : null,
+      operation === "edit" ? productEditData.minimumOrderQuantity : "",
     location: {
       coordinates: operation === "edit" ? productEditData.location : [0, 0],
     },
-    deliveryRadius: operation === "edit" ? productEditData.deliveryRadius : null,
-    quantity: operation === "edit" ? productEditData.quantity : null,
-    shelfLife: operation === "edit" ? productEditData.shelfLife : null,
+    deliveryRadius: operation === "edit" ? productEditData.deliveryRadius : "",
+    quantity: operation === "edit" ? productEditData.quantity : "",
+    shelfLife: operation === "edit" ? productEditData.shelfLife : "",
   });
 
   useEffect(() => {
@@ -141,9 +141,9 @@ function SellerProductOperation() {
                             >
                               <path
                                 stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
                                 d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
                               />
                             </svg>
@@ -199,7 +199,7 @@ function SellerProductOperation() {
                       }
                       required
                     >
-                      <option value="" disabled selected>
+                      <option value="" disabled>
                         Select
                       </option>
                       <option value="rice">Rice</option>
@@ -298,7 +298,7 @@ function SellerProductOperation() {
                       required
                       className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg block w-full p-2.5 outline-cyan-800"
                       placeholder="e.g. Our apples are hand-picked and carefully inspected to ensure that only the best make it to our customers. "
-                      value={formData.description}
+                      value={formData.description || ""}
                       onChange={(e) =>
                         setFormData({
                           ...formData,

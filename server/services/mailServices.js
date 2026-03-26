@@ -14,7 +14,7 @@ const sendMail = async (receiverEmailAddress, content, subject) => {
   let transporter = nodemailer.createTransport(config);
 
   let message = {
-    from: process.env.EMAIL,
+    from: process.env.GMAIL_ID, // Use the Gmail ID as the sender
     to: userEmail,
     subject: subject,
     html: content,

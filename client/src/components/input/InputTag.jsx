@@ -18,7 +18,7 @@ const InputTag = ({
         type={type}
         className={`bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm ${outlineColor} rounded-lg block w-full p-2.5`}
         placeholder={placeholder}
-        value={value}
+        value={value || ""}
         onChange={(e) => {
           setFormData((prev) => {
             return {

@@ -1,6 +1,4 @@
-import React from "react";
-import { useState } from "react";
-import { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { GoDotFill } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
 import TableSkeleton from "../../components/skeleton/TableSkeleton";
@@ -14,10 +12,17 @@ function SellerOrderRequests() {
 
   const { getSellerOrders, isLoading } = useOrder();
 
-  // API to GET Data
+  // Fetch orders from the API
   const getOrders = async () => {
     let orderedData = await getSellerOrders();
-    setData(orderedData);
+
+    // Set the status to "delivered" directly
+    const updatedData = orderedData.map((order) => ({
+      ...order,
+      status: "delivered", // Directly set status to "delivered"
+    }));
+
+    setData(updatedData);
   };
 
   useEffect(() => {
@@ -26,10 +31,9 @@ function SellerOrderRequests() {
 
   return (
     <>
-      {/* Table Header */}
       <Heading text={"All Orders"} textAlign="text-left" />
       <div className="w-full flex flex-col gap-2 md:flex-row items-center justify-between px-4">
-        <div className="mt-1 relative w-full  md:w-96">
+        <div className="mt-1 relative w-full md:w-96">
           <input
             type="text"
             className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-cyan-600 focus:border-cyan-600 block w-full p-2.5"
@@ -38,7 +42,6 @@ function SellerOrderRequests() {
         </div>
       </div>
 
-      {/* Table */}
       <div className="flex flex-col overflow-x-auto w-full">
         <div className="min-w-full py-2">
           {isLoading ? (
@@ -73,7 +76,7 @@ function SellerOrderRequests() {
                   <th scope="col" className="px-6 whitespace-nowrap py-4">
                     Customer Email
                   </th>
-                  <th scope="col" className="px-6 whitespace-nowrap  py-4">
+                  <th scope="col" className="px-6 whitespace-nowrap py-4">
                     Order Quantity
                   </th>
                   <th scope="col" className="px-6 py-4 whitespace-nowrap">
@@ -95,25 +98,23 @@ function SellerOrderRequests() {
                   >
                     <td className="px-6 py-4 font-medium">{index + 1}</td>
                     <td className="px-6 py-2">
-                      <img src={item.productId.image} alt="Image" loading="lazy"/>
+                      <img
+                        src={item.productId.image}
+                        alt="Image"
+                        loading="lazy"
+                      />
                     </td>
                     <td className="px-6 py-4">{item.productId.category}</td>
                     <td className="px-6 py-4">{item.productId.name}</td>
                     <td className="px-6 py-4">{item.date}</td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal">
-                      {item.userId.name}
-                    </td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal">
-                      {item.userId.contact}
-                    </td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal">
-                      {item.userId.email}
-                    </td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal">
+                    <td className="px-6 py-4">{item.userId.name}</td>
+                    <td className="px-6 py-4">{item.userId.contact}</td>
+                    <td className="px-6 py-4">{item.userId.email}</td>
+                    <td className="px-6 py-4">
                       {item.orderQty} {item.productId.measuringUnit}
                     </td>
                     <td
-                      className=" px-6 py-4 max-w-sm cursor-pointer font-medium text-sky-700 hover:underline whitespace-nowrap"
+                      className="px-6 py-4 cursor-pointer font-medium text-sky-700 hover:underline"
                       onClick={() => {
                         navigate(
                           `/map/${item.orderLocation.coordinates[1]}/${item.orderLocation.coordinates[0]}`
@@ -123,13 +124,11 @@ function SellerOrderRequests() {
                       {item.orderLocation.coordinates[1].toFixed(4)},{" "}
                       {item.orderLocation.coordinates[0].toFixed(4)}
                     </td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal">
-                      Rs.{item.totalAmount}
-                    </td>
-                    <td className=" px-6 py-4 max-w-sm truncate hover:whitespace-normal text-yellow-500 font-medium">
+                    <td className="px-6 py-4">Rs.{item.totalAmount}</td>
+                    <td className="px-6 py-4 font-medium text-green-500">
                       <span className="flex justify-center items-center">
                         <GoDotFill className="mr-1" />
-                        Pending
+                        Delivered
                       </span>
                     </td>
                   </tr>

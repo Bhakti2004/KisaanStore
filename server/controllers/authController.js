@@ -112,15 +112,18 @@ const login = async (req, res) => {
       //   setCookie(res, "brandName", data.brandName);
       // }
 
+      const token = generateAccessToken(type, data._id.toString());
+
+      setCookie(res, `${type}_access_token`, token);
+
+      if (type === "seller") {
+        setCookie(res, "brandName", data.brandName);
+      }
+
       return res.status(200).send({
         message: `${capitalizeFirstLetter(type)} login successful`,
-        cookies: {
-          [`${type}_access_token`]: generateAccessToken(
-            type,
-            data._id.toString()
-          ),
-          ...(type === "seller" && { brandName: data.brandName }),
-        },
+        token,
+        brandName: type === "seller" ? data.brandName : null,
       });
     }
   } catch (error) {

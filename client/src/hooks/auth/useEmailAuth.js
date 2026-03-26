@@ -2,11 +2,14 @@ import React from "react";
 import useHttpClient from "../api/useHttpClient";
 import { LOGIN, SIGNUP, VERIFY } from "../../constants/apiEndpoints";
 import { useNavigate } from "react-router-dom";
+import { useCookies } from "react-cookie";
 
 const useEmailAuth = () => {
   const navigate = useNavigate();
+  const [cookies, setCookie] = useCookies(["seller_access_token", "user_access_token", "brandName"]);
   const { sendRequest, isLoading } = useHttpClient();
 
+  // SIGNUP
   const handleSignup = async (type, formData) => {
     try {
       await sendRequest(SIGNUP(type), "POST", formData);
@@ -15,9 +18,26 @@ const useEmailAuth = () => {
     }
   };
 
+  // LOGIN (🔥 FIXED)
   const handleLogin = async (type, formData) => {
     try {
-      await sendRequest(LOGIN(type), "POST", formData);
+      const res = await sendRequest(LOGIN(type), "POST", formData, {}, true, true); // withCredentials: true
+
+      console.log("LOGIN RESPONSE:", res.data);
+
+      // Support cookie auth + localStorage fallback
+      const token = res?.data?.token || cookies[`${type}_access_token`];
+      const brandName = res?.data?.brandName || cookies.brandName;
+
+      if (token) {
+        localStorage.setItem("token", token);
+      }
+
+      if (brandName) {
+        setCookie("brandName", brandName, { path: "/" });
+      }
+
+      // NAVIGATION
       if (type === "seller") {
         navigate("/sellerdashboard");
       } else {
@@ -28,6 +48,7 @@ const useEmailAuth = () => {
     }
   };
 
+  // VERIFY ACCOUNT
   const verifyAccount = async (type, token) => {
     try {
       const resp = await sendRequest(
@@ -38,10 +59,9 @@ const useEmailAuth = () => {
         false
       );
       return resp.status;
-      W;
     } catch (error) {
       console.log(error);
-      return error.response.status;
+      return error.response?.status;
     }
   };
 
