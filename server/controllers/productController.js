@@ -66,12 +66,17 @@ const getProductDataByCategory = async (req, res) => {
 
 
     products.map((product) => {
-      
-      let userCoordinates = [parseFloat(req.params.lng), parseFloat(req.params.lat)];
+      // Coordinates order: [latitude, longitude]
+      const userCoordinates = [
+        parseFloat(req.params.lat),
+        parseFloat(req.params.lng),
+      ];
 
-      console.log(userCoordinates, product.location.coordinates);
+      const productCoords = product?.location?.coordinates || [];
+      // Stored as GeoJSON: [longitude, latitude] -> convert to [latitude, longitude]
+      const productCoordinates = [productCoords[1], productCoords[0]];
 
-      const distance = calculateDistance(userCoordinates, product.location.coordinates);
+      const distance = calculateDistance(userCoordinates, productCoordinates);
 
       console.log(distance, product.deliveryRadius);
 

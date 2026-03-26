@@ -21,12 +21,17 @@ function ProductCard({ data, addOverlay = false }) {
       }}
     >
       <div className="relative h-full border-2 border-gray-200 border-opacity-60 rounded-lg overflow-hidden">
-        {addOverlay && <div className="absolute inset-0 bg-black opacity-70 rounded-lg z-20 flex justify-center items-center">
-          <span className="text-white text-center text-sm px-4 md:text-base">
-            Not Within Delivery Radius
-          </span>
-
-        </div>}
+        {addOverlay ? (
+          <div className="absolute inset-0 bg-black opacity-70 rounded-lg z-20 flex justify-center items-center">
+            <span className="text-white text-center text-sm px-4 md:text-base">
+              Not within delivery radius
+            </span>
+          </div>
+        ) : (
+          <div className="absolute top-2 left-2 bg-green-600 opacity-90 text-white text-xs md:text-sm px-2 py-1 rounded z-20">
+            Within delivery range
+          </div>
+        )}
 
         <div className="relative z-10">
           <img

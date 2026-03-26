@@ -92,25 +92,56 @@ function SellerProducts() {
                   <th>#</th>
                   <th>Image</th>
                   <th>Category</th>
-                  <th>Name</th>
-                  <th>Quantity</th>
-                  <th>Price</th>
+                  <th>Product Name</th>
+                  <th>Shelf Life</th>
+                  <th>Quantity Left</th>
+                  <th>Location</th>
+                  <th>Delivery Radius</th>
+                  <th>Min Order Qty</th>
+                  <th>Measuring Unit</th>
+                  <th>Price/Unit</th>
+                  <th>Description</th>
                   <th>Operation</th>
                 </tr>
               </thead>
 
               <tbody>
-                {data?.map((item, index) => (
-                  <tr key={index}>
-                    <td>{index + 1}</td>
-                    <td>
-                      <img src={item?.image} alt="img" width="50" />
-                    </td>
-                    <td>{item?.category}</td>
-                    <td>{item?.name}</td>
-                    <td>{item?.quantity}</td>
-                    <td>₹{item?.pricePerUnit}</td>
-                    <td>
+                {data?.map((item, index) => {
+                  const coords = item?.location?.coordinates || [];
+                  const longitude = coords[0];
+                  const latitude = coords[1];
+
+                  return (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>
+                        <img src={item?.image} alt="img" width="50" />
+                      </td>
+                      <td>{item?.category}</td>
+                      <td>{item?.name}</td>
+                      <td>{item?.shelfLife}</td>
+                      <td>
+                        {item?.quantity}
+                        {item?.measuringUnit ? ` ${item?.measuringUnit}` : ""}
+                      </td>
+                      <td>
+                        {latitude != null && longitude != null
+                          ? `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`
+                          : "N/A"}
+                      </td>
+                      <td>{item?.deliveryRadius ? `${item.deliveryRadius} km` : "N/A"}</td>
+                      <td>
+                        {item?.minimumOrderQuantity}
+                        {item?.measuringUnit ? ` ${item.measuringUnit}` : ""}
+                      </td>
+                      <td>{item?.measuringUnit}</td>
+                      <td>
+                        {item?.pricePerUnit != null
+                          ? `Rs. ${item.pricePerUnit}/${item?.measuringUnit || "unit"}`
+                          : "N/A"}
+                      </td>
+                      <td>{item?.description || "-"}</td>
+                      <td>
                       <button
                         onClick={() => {
                           dispatch(editProductDetails(item));
@@ -131,7 +162,8 @@ function SellerProducts() {
                       </button>
                     </td>
                   </tr>
-                ))}
+                );
+                })}
               </tbody>
             </table>
           )}
